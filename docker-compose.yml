@@ -1,0 +1,21 @@
+services:
+  eventshare:
+    build: .
+    container_name: eventshare-app
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - DB_PATH=/app/data/eventshare.sqlite
+      - STORAGE_ROOT=/app/storage
+    volumes:
+      - eventshare_data:/app/data
+      - eventshare_storage:/app/storage
+
+volumes:
+  eventshare_data:
+  eventshare_storage:

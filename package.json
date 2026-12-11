@@ -1,0 +1,22 @@
+{
+  "name": "eventshare",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm --workspace=apps/api run dev\" \"npm --workspace=apps/web run dev\"",
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "start": "node apps/api/dist/index.js",
+    "test": "npm --workspace=apps/api test",
+    "lint": "npm --workspace=apps/api run typecheck && npm --workspace=apps/web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

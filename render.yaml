@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: eventshare
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PAYMENT_PROVIDER_MODE
+        value: mock
+      - key: STORAGE_PROVIDER
+        value: local
+      - key: ADMIN_SEED_EMAIL
+        value: admin@eventshare.app
+      - key: ADMIN_SEED_PASSWORD
+        sync: false
